@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Commission Calculator · Free Open-Source Calculator</title>
+<meta name="description" content="Tiered, retroactive or flat commission plans with quota attainment, accelerators and draws.">
+<meta property="og:title" content="Sales Commission Calculator">
+<meta property="og:description" content="Tiered, retroactive or flat commission plans with quota attainment, accelerators and draws.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/sales-commission-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/sales-commission-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/sales-commission-calculator/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#82 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/sales-commission-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Sales Commission Calculator</h1>
+    <p class="lead">Tiered, retroactive or flat commission plans with quota attainment, accelerators and draws.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your plan</h2>
+      <p class="muted">Set the quota and tiers, then enter each rep's sales for the period. Your plan is saved in this browser only.</p>
+      <div class="row">
+        <label class="field"><span>Quota per rep ($)</span><input type="number" name="quota" value="480000" min="0" step="any"><small>Attainment is net sales divided by quota.</small></label>
+        <label class="field"><span>Method</span><select name="mode"><option value="marginal">Marginal: each slice at its tier rate</option><option value="retroactive">Retroactive: all sales at the tier reached</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="recoverable" checked> Draws are recoverable from future commission</label>
+      <h3>Tiers</h3>
+      <p class="muted">A tier starts at its attainment percent. The tier at 100 is the accelerator.</p>
+      <div id="tiers"></div>
+      <h3>Reps</h3>
+      <p class="muted">Clawback is sales reversed for cancelled deals. Draw is the advance paid this period.</p>
+      <div id="reps"></div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Payout per rep</h3>
+      <div id="table"></div>
+      <h3>Commission and payout</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Bar chart of commission earned and amount paid for each rep"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Attainment is each rep's net sales divided by quota. Net sales are sales minus clawbacks, so a cancelled deal reduces both the rep's attainment and their commission.</p>
+    <p><strong>Marginal</strong> pays each slice of sales at the rate of the tier it falls in. With quota 100000, tiers 5% from 0% and 8% from 100%, sales of 150000 earn <code>100000 x 5% + 50000 x 8% = 9000</code>.</p>
+    <p><strong>Retroactive</strong> pays every dollar at the rate of the highest tier reached. The same 150000 earns <code>150000 x 8% = 12000</code>. A tier applies at its threshold, so exactly 100% already earns the accelerator rate.</p>
+    <p><strong>Draws</strong> are an advance. A recoverable draw is paid from commission, and any shortfall is shown as a draw balance owed back. A guaranteed draw is a floor: the rep gets the larger of commission and draw, and nothing is owed.</p>
+    <p>Limits: the tool does not model team quotas, spiffs, caps or plan periods that differ from the quota period. Check the plan document for the rules your company actually uses.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/sales-commission-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

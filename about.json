@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Marginal or retroactive tiers, with an accelerator above 100% of quota",
+    "Clawbacks reverse cancelled sales before commission is figured",
+    "Recoverable or guaranteed draws, with any draw balance owed back shown",
+    "Attainment and effective commission rate for every rep",
+    "Plan and rep lists are saved in your browser"
+  ],
+  "how": "Attainment is `(sales - clawbacks) / quota`. Marginal commission is `sum of slice x tier rate`. Retroactive commission is `sales x rate of the highest tier reached`. A recoverable draw pays `max(0, commission - draw)` and carries `max(0, draw - commission)` as a balance.",
+  "topics": ["sales-commission", "commission-calculator", "sales-compensation", "small-business", "payroll"]
+}

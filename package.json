@@ -1,0 +1,14 @@
+{
+  "name": "sales-commission-calculator",
+  "version": "1.0.0",
+  "description": "Tiered, retroactive or flat commission plans with quota attainment, accelerators and draws.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/sales-commission-calculator/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
